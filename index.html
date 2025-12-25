@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>محاكي نافس – اختبار 12 (مهارات عليا)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#0b2d5c; --blue2:#0f3b78; --gold:#d6b25e;
+      --bg:#f4f7fc; --card:#fff; --muted:#6b7a90;
+      --ok:rgba(34,197,94,.12); --okb:rgba(34,197,94,.25);
+      --bad:rgba(220,38,38,.10); --badb:rgba(220,38,38,.22);
+      --sel:rgba(214,178,94,.18); --selb:rgba(214,178,94,.55);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:"Tajawal",Arial,sans-serif;
+      background:
+        radial-gradient(900px 500px at 80% -10%, rgba(214,178,94,.22), transparent 60%),
+        radial-gradient(800px 500px at 10% 0%, rgba(15,59,120,.18), transparent 55%),
+        var(--bg);
+      color:var(--blue);min-height:100vh;
+    }
+    header{
+      background:#fff;border-bottom:1px solid rgba(0,0,0,.08);
+      position:sticky;top:0;z-index:10
+    }
+    .topbar{height:6px;background:linear-gradient(90deg,var(--gold),var(--blue2))}
+    .nav{
+      max-width:1100px;margin:auto;padding:12px 16px;
+      display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap
+    }
+    h1{margin:0;font-size:18px;font-weight:1000}
+    .btn{
+      border:0;cursor:pointer;padding:10px 12px;border-radius:12px;font-weight:1000;
+      font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btnGhost{
+      background:rgba(214,178,94,.12);
+      border:1px solid rgba(214,178,94,.45);
+      color:var(--blue)
+    }
+    .btnPrimary{
+      background:linear-gradient(135deg,var(--blue2),var(--blue));
+      color:#fff
+    }
+    .btn:disabled{opacity:.6;cursor:default}
+
+    .wrap{max-width:1100px;margin:auto;padding:16px}
+    .panel{
+      background:var(--card);border-radius:18px;
+      border:1px solid rgba(11,45,92,.10);
+      box-shadow:0 14px 30px rgba(11,45,92,.10);
+      margin-bottom:14px;overflow:hidden
+    }
+    .panelBody{padding:14px 16px}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+    .badge{
+      display:inline-flex;gap:8px;align-items:center;
+      padding:8px 10px;border-radius:999px;
+      background:rgba(15,59,120,.06);
+      border:1px solid rgba(15,59,120,.12);
+      color:var(--blue);font-weight:1000;font-size:13px
+    }
+    .muted{color:var(--muted);font-weight:900;font-size:13px}
+    .progress{
+      height:10px;border-radius:999px;
+      background:rgba(11,45,92,.10);overflow:hidden
+    }
+    .bar{
+      height:100%;width:0%;
+      background:linear-gradient(90deg,var(--gold),var(--blue2))
+    }
+    .card{
+      background:var(--card);border-radius:16px;
+      border:1px solid rgba(11,45,92,.10);
+      padding:14px;margin-top:12px
+    }
+    .qTitle{
+      display:flex;justify-content:space-between;
+      gap:10px;flex-wrap:wrap
+    }
+    .opts{margin-top:10px;display:grid;gap:10px}
+    .opt{
+      display:grid;grid-template-columns:28px 1fr;
+      gap:12px;align-items:start;
+      padding:12px 14px;border:1px solid rgba(11,45,92,.15);
+      border-radius:14px;cursor:pointer;background:#fff;
+      user-select:none;-webkit-user-select:none;touch-action:manipulation;
+    }
+    .opt input{margin-top:4px;transform:scale(1.2)}
+    .opt span{
+      min-width:0;line-height:1.9;font-weight:800;color:#22324a;
+      white-space:normal;word-break:keep-all;overflow-wrap:break-word
+    }
+    .opt.selected{background:var(--sel);border-color:var(--selb)}
+    .locked{opacity:.7;pointer-events:none}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .result{
+      display:none;margin-top:12px;padding:12px;
+      border-radius:14px;background:var(--ok);border:1px solid var(--okb);
+      font-weight:1000
+    }
+    .danger{background:var(--bad)!important;border-color:var(--badb)!important}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="topbar"></div>
+  <div class="nav">
+    <div>
+      <h1>محاكي نافس – اختبار 12 (مهارات عليا)</h1>
+      <div class="muted">
+        نص طويل + 15 سؤالًا على التحليل، الاستنتاج، التفسير، النقد، وربط المعلومات
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn btnGhost" href="https://aass-2008-wq.github.io/lughti-nafis/">⬅ رجوع للمنصة</a>
+      <button class="btn btnPrimary" id="startBtn">بدء الاختبار</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- لوحة المعلومات -->
+  <section class="panel">
+    <div class="panelBody">
+      <div class="badges">
+        <div class="badge">👤 الطالب: <span id="studentName">—</span></div>
+        <div class="badge">🏫 الفصل: <span id="studentClass">—</span></div>
+        <div class="badge" id="timer">⏱️ الوقت: 18:00</div>
+        <div class="badge" id="answered">✅ مجاب: 0 / 15</div>
+      </div>
+      <div class="muted" style="margin-bottom:6px">
+        اقرأ النص مرة كاملة بتركيز، ثم ارجع للأسئلة. لا تتسرع في اختيار الإجابة.
+      </div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+    </div>
+  </section>
+
+  <!-- النص القرائي -->
+  <section class="panel">
+    <div class="panelBody">
+      <strong>النص القرائي: مدينة تنظِّم وقتها</strong>
+      <div style="margin-top:10px;line-height:2;font-weight:800;color:#22324a">
+        كانت مدينة «النهضة» مدينة مزدحمة بالحركة؛ شوارعها مليئة بالسيارات، وأسواقها لا تهدأ
+        طوال اليوم. لكن على الرغم من هذه الحيوية، كان كثير من أهلها يشعرون أن الوقت يضيع
+        منهم سريعًا، وأن يومهم ينتهي قبل أن ينجزوا ما يريدون. الطلاب يصلون متأخرين إلى
+        المدرسة، والموظفون يشتكون من تراكم الأعمال، وأصحاب المتاجر يفتحون ويغلقون بلا
+        تخطيط واضح لأوقات الذروة والركود.
+        <br><br>
+        في إحدى السنوات، بدأت مدرسة «النهضة» الابتدائية مشروعًا جديدًا بعنوان
+        «ساعتي مسؤوليتي»، يهدف إلى تعليم الطلاب مهارة تنظيم الوقت. قررت معلمة الصف السادس
+        «ليان» أن تجعل المشروع حيًّا داخل الفصل، لا مجرد عبارات معلّقة على الجدران. أحضرت
+        جدولًا كبيرًا وعلّقته في مقدمة الصف، ثم طلبت من الطلاب أن يقترحوا أفضل طريقة
+        لتقسيم يومهم بين العبادة، والدراسة، والراحة، ومساعدة الأسرة.
+        <br><br>
+        في البداية، ظن بعض الطلاب أن الأمر مجرد نشاط عابر، لكن عندما بدأت المعلمة تربط
+        بين الجداول اليومية ونتائج الاختبارات، أدركوا أن الطلاب الذين يلتزمون بخططهم
+        ينجزون واجباتهم في وقت أقل، ويحصلون على درجات أعلى، ويجدون وقتًا للّعب أيضًا.
+        صار أحد الطلاب يقول: «كنت أظن أن تنظيم الوقت يعني أنني سأفقد الترفيه، لكني الآن
+        أجد أن يومي أصبح أخفّ وأرتّب».
+        <br><br>
+        لم يقتصر المشروع على المدرسة؛ فقد طُلب من كل طالب أن يناقش أسرته في جدول أسبوعي
+        بسيط. جلست إحدى الطالبات مع أسرتها مساءً وقالت: «لو خصصنا وقتًا ثابتًا للقراءة
+        العائلية، ووقتًا لإنهاء الواجبات، ووقتًا للراحة، سنشعر بهدوء أكبر في بيتنا.»
+        وافق الجميع على التجربة لأسبوع واحد فقط، لكنهم في نهاية الأسبوع لاحظوا أن
+        الخلافات قلت، وأن الأصوات المرتفعة قلت معها، لأن كل فرد أصبح يعرف متى يتكلم
+        ومتى ينجز عمله.
+        <br><br>
+        ومع مرور الوقت، بدأت أخبار المشروع تنتقل إلى مدارس أخرى في المدينة، ثم إلى بعض
+        المراكز الشبابية. صار الطلاب يعدّون جداول صغيرة ويضعونها في حقائبهم، ويتبادلون
+        النصائح حول أفضل طريقة لاستغلال أوقات الانتظار في العيادات أو في السيارة. بعضهم
+        صار يحمل معه كتابًا صغيرًا أو كتيبًا، يقرأ منه صفحات قليلة بدلًا من إضاعة الوقت
+        في التذمّر من الزحام.
+        <br><br>
+        لاحظ مدير المدرسة أن تأخر الطلاب عن الطابور الصباحي قلَّ بشكل واضح، وأن عدد
+        الطلاب الذين ينسون كتبهم ودفاترهم انخفض أيضًا. لم يكن السبب في زيادة عدد الحصص
+        أو شدّة العقوبات، بل في تغيّر طريقة التفكير: صار الطالب ينظر إلى دقائق يومه
+        على أنها أمانة، إن ضاعت فلن تعود.
+        <br><br>
+        بعد عدة سنوات، أصبح بعض طلاب مشروع «ساعتي مسؤوليتي» في الجامعة أو في بداية
+        حياتهم العملية. كان أحدهم ينظم وقت العمل بين المشروع والدراسة المسائية، وآخر
+        يخطط لبدء نشاط تجاري صغير دون أن يهمل دراسته. وعندما سُئلوا عن السر، أجاب
+        أكثرهم: «تعلمنا في المدرسة أن الوقت إذا احترمناه احترمنا، وإذا ضيّعناه سبقنا
+        غيرنا.»
+        <br><br>
+        صار زائر مدينة «النهضة» يلاحظ أن التغيير لم يظهر فقط في ساعات الجدران أو
+        جداول الحصص، بل في سلوك الناس في الشارع، وفي هدوء البيوت، وفي تركيز الطلاب في
+        الفصول. فهم أهل المدينة أن اليوم ليس أطول هنا أو أقصر هناك، ولكن الفرق في
+        <strong>كيف نستخدم كل دقيقة</strong>، وأن تنظيم الوقت ليس مجرد أوراق على الحائط،
+        بل ثقافة تعيش في العقول والقلوب.
+      </div>
+      <div class="muted" style="margin-top:8px">
+        اقرأ النص، ثم أجب عن الأسئلة التالية التي تقيس مهارات: الفهم العميق، التحليل، الاستنتاج، النقد، وربط السبب بالنتيجة.
+      </div>
+    </div>
+  </section>
+
+  <!-- منطقة الأسئلة -->
+  <section class="panel locked" id="examArea">
+    <div class="panelBody">
+      <div id="questions"></div>
+
+      <div class="actions">
+        <button class="btn btnPrimary" id="submitBtn">تسليم الاختبار</button>
+        <button class="btn btnGhost"   id="resetBtn" type="button">إعادة المحاولة</button>
+        <button class="btn btnGhost"   id="sendBtn" type="button" onclick="sendScore()" disabled>
+          إرسال النتيجة للمعلم
+        </button>
+      </div>
+
+      <div class="result" id="resultBox"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  /* --------- جلب اسم الطالب والفصل من المنصة / الرابط --------- */
+  (function loadStudentInfo(){
+    let name = "";
+    let cls  = "";
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("studentData") || "null");
+      if (saved) {
+        name = saved.name || "";
+        cls  = saved.classroom || "";
+      }
+    } catch(e){}
+
+    if (!name) { name = localStorage.getItem("studentName") || ""; }
+    if (!cls)  { cls  = localStorage.getItem("studentClass") || ""; }
+
+    const params = new URLSearchParams(location.search);
+    const nameFromUrl = params.get("name");
+    const clsFromUrl  = params.get("cls");
+    if (nameFromUrl) name = nameFromUrl;
+    if (clsFromUrl)  cls  = clsFromUrl;
+
+    const nameEl  = document.getElementById("studentName");
+    const classEl = document.getElementById("studentClass");
+    if (nameEl)  nameEl.textContent  = name || "—";
+    if (classEl) classEl.textContent = cls  || "—";
+  })();
+
+  // أسئلة مهارات عليا – مبنية على النص
+  const EXAM = [
+    {
+      id:1,
+      skill:"فكرة رئيسة",
+      q:"ما الفكرة الرئيسة للنص السابق؟",
+      choices:[
+        "وصف ازدحام مدينة كبيرة بالسيارات فقط.",
+        "بيان أثر تنظيم الوقت في حياة الأفراد والمدينة.",
+        "الحديث عن صعوبة الدراسة في الصف السادس.",
+        "أهمية بناء طرق وجسور جديدة في المدينة."
+      ],
+      ans:1
+    },
+    {
+      id:2,
+      skill:"استنتاج",
+      q:"لماذا أطلقت المدرسة مشروع «ساعتي مسؤوليتي» في مدينة النهضة؟",
+      choices:[
+        "لزيادة عدد الحصص الدراسية في اليوم.",
+        "للتشجيع على استخدام الأجهزة الإلكترونية في كل الأوقات.",
+        "لأن أهل المدينة كانوا يشعرون بضياع الوقت وعدم إنجاز الأعمال.",
+        "لإلغاء الواجبات المنزلية بشكل كامل."
+      ],
+      ans:2
+    },
+    {
+      id:3,
+      skill:"تحليل موقف",
+      q:"كيف كان ينظر بعض الطلاب إلى تنظيم الوقت قبل تجربتهم للمشروع؟",
+      choices:[
+        "يرونه وسيلة للراحة وتنظيم الحياة منذ البداية.",
+        "يعتقدون أنه سيقلل من وقت اللعب والترفيه.",
+        "يظنون أنه لا علاقة له بالدراسة والدرجات.",
+        "يؤمنون أنه مفيد فقط للمعلمين."
+      ],
+      ans:1
+    },
+    {
+      id:4,
+      skill:"تفسير عبارة",
+      q:"ما المقصود بقول الكاتب عن بعض الأسر: «أن الأصوات المرتفعة قلت معها»؟",
+      choices:[
+        "أنهم أصبحوا لا يتحدثون معًا أبدًا.",
+        "أن المشكلات والنقاشات الحادة قلت بسبب وضوح أوقات كل نشاط.",
+        "أنهم توقفوا عن استخدام الهاتف نهائيًا.",
+        "أن التلفاز أصبح مغلقًا طوال اليوم."
+      ],
+      ans:1
+    },
+    {
+      id:5,
+      skill:"سبب ونتيجة",
+      q:"أي مما يلي يُعد نتيجة مباشرة لتطبيق جداول الوقت في البيوت؟",
+      choices:[
+        "ازدياد الفوضى في أوقات النوم والاستيقاظ.",
+        "زيادة صراخ الأطفال وكثرة الشكاوى.",
+        "شعور أفراد الأسرة بهدوء أكبر وتنظيم أفضل لأعمالهم.",
+        "اختفاء الواجبات المدرسية تمامًا."
+      ],
+      ans:2
+    },
+    {
+      id:6,
+      skill:"اختيار أفضل عنوان",
+      q:"أي عنوان هو الأنسب للنص؟",
+      choices:[
+        "مدينة لا تنام أبدًا.",
+        "الزحام في الشوارع وأثره على الأعصاب.",
+        "حين قرر الطلاب أن يحترموا وقتهم.",
+        "رحلة في عالم الكتب القديمة."
+      ],
+      ans:2
+    },
+    {
+      id:7,
+      skill:"استنتاج",
+      q:"من خلال النص، ما العلاقة بين تنظيم الوقت ونتائج الاختبارات؟",
+      choices:[
+        "تنظيم الوقت يؤدي غالبًا إلى تحسن في أداء الطلاب ودرجاتهم.",
+        "تنظيم الوقت لا يؤثر في الدرجات إطلاقًا.",
+        "كلما نظم الطالب وقته قلّت درجته.",
+        "الدرجات العالية تعتمد على الحفظ فقط دون تنظيم."
+      ],
+      ans:0
+    },
+    {
+      id:8,
+      skill:"مفردات في السياق",
+      q:"المقصود بقول الكاتب: «أن الوقت إذا احترمناه احترمنا» هو أن:",
+      choices:[
+        "الوقت يمكن أن يغضب أو يفرح مثل الإنسان.",
+        "من يحسن استغلال وقته ينجز أهدافه ويتقدم في حياته.",
+        "من يضيع وقته لا يحتاج إلى تنظيم.",
+        "عدد الساعات في اليوم يزداد لمن ينظم وقته."
+      ],
+      ans:1
+    },
+    {
+      id:9,
+      skill:"نقد وتقييم",
+      q:"أي العبارات التالية حُكم ناقد صحيح بناءً على النص؟",
+      choices:[
+        "المشاريع المدرسية حول تنظيم الوقت لا تأثير لها خارج المدرسة.",
+        "المهم هو كثرة العقوبات على الطلاب لا تغيير طريقة التفكير.",
+        "تعليم الطلاب ثقافة تنظيم الوقت يمكن أن ينعكس إيجابًا على البيت والمجتمع.",
+        "تنظيم الوقت يعني إلغاء وقت اللعب والترفيه بالكامل."
+      ],
+      ans:2
+    },
+    {
+      id:10,
+      skill:"ربط معلومات",
+      q:"ما الرابط بين حمل الطلاب لكتب صغيرة في أوقات الانتظار وبين فكرة النص الرئيسة؟",
+      choices:[
+        "يدل على أنهم لا يحبون الجلوس في البيت.",
+        "يظهر أنهم يستغلون الأوقات القصيرة بما ينفع، بدل تضييعها.",
+        "معناه أنهم تركوا تنظيم الوقت وركزوا على القراءة فقط.",
+        "يعني أن الانتظار في السيارة أفضل من المدرسة."
+      ],
+      ans:1
+    },
+    {
+      id:11,
+      skill:"استنتاج غير مباشر",
+      q:"ما الذي يمكن استنتاجه عن شخصية المعلمة «ليان»؟",
+      choices:[
+        "تكتفي بترديد التعليمات دون تطبيقها.",
+        "تهتم بتغيير سلوك الطلاب فعليًا، لا بالشرح النظري فقط.",
+        "ترى أن تنظيم الوقت مسؤولية الأسرة فقط.",
+        "تؤمن أن العقاب هو الوسيلة الوحيدة لضبط الطلاب."
+      ],
+      ans:1
+    },
+    {
+      id:12,
+      skill:"فكرة جزئية",
+      q:"ما الفكرة الجزئية الرئيسة للفقرة التي تتحدث عن مدير المدرسة؟",
+      choices:[
+        "زيادة شكاوى الطلاب من طول اليوم الدراسي.",
+        "وصف مكتب المدير وأثاثه الجديد.",
+        "أن تحسن انضباط الطلاب جاء من تغيير طريقة تفكيرهم تجاه الوقت.",
+        "أن المدرسة ألغت الطابور الصباحي نهائيًا."
+      ],
+      ans:2
+    },
+    {
+      id:13,
+      skill:"مقارنة",
+      q:"قبل المشروع وبعده، ما الفرق الرئيس في نظرة الطلاب للوقت؟",
+      choices:[
+        "كانوا يرون الوقت عدوًا لهم ثم أصبح بلا قيمة.",
+        "كانوا يرون الدقائق شيئًا عاديًا، ثم أدركوا أنها أمانة يجب استغلالها.",
+        "كانوا يحترمون الوقت ثم تركوا تنظيمه تمامًا.",
+        "لم تتغير نظرتهم للوقت أبدًا."
+      ],
+      ans:1
+    },
+    {
+      id:14,
+      skill:"تفسير عبارة",
+      q:"ما المقصود بقول الكاتب: «اليوم ليس أطول هنا أو أقصر هناك، ولكن الفرق في كيف نستخدم كل دقيقة»؟",
+      choices:[
+        "عدد ساعات اليوم يختلف من بلد لآخر.",
+        "بعض المدن تمتلك وقتًا أكثر من غيرها.",
+        "السبب في نجاح البعض وفشل الآخرين هو طريقة استغلالهم للوقت نفسه.",
+        "لا أهمية لتنظيم الوقت لأن اليوم واحد للجميع."
+      ],
+      ans:2
+    },
+    {
+      id:15,
+      skill:"تطبيق",
+      q:"لو أراد طالب أن يستفيد من تجربة مدينة النهضة، فما أول خطوة مناسبة يمكن أن يقوم بها؟",
+      choices:[
+        "يترك التخطيط لليوم ويعمل بلا ترتيب.",
+        "يعد جدولًا بسيطًا ليومه، يوزع فيه الوقت بين الدراسة والراحة ومساعدة الأسرة.",
+        "يركز على اللعب فقط بعد المدرسة.",
+        "يتوقف عن الذهاب إلى المدرسة بحجة تنظيم الوقت."
+      ],
+      ans:1
+    }
+  ];
+
+  const examArea    = document.getElementById("examArea");
+  const questionsEl = document.getElementById("questions");
+  const timerEl     = document.getElementById("timer");
+  const answeredEl  = document.getElementById("answered");
+  const barEl       = document.getElementById("bar");
+  const resultBox   = document.getElementById("resultBox");
+  const startBtn    = document.getElementById("startBtn");
+  const submitBtn   = document.getElementById("submitBtn");
+  const resetBtn    = document.getElementById("resetBtn");
+  const sendBtn     = document.getElementById("sendBtn");
+
+  const DURATION_SEC = 18 * 60; // 18 دقيقة
+  let remaining = DURATION_SEC;
+  let timerId   = null;
+  let started   = false;
+  let submitted = false;
+  let lastScore = null; // النسبة من 100
+
+  function fmt(sec){
+    const m = String(Math.floor(sec/60)).padStart(2,"0");
+    const s = String(sec%60).padStart(2,"0");
+    return m + ":" + s;
+  }
+
+  function buildExam(){
+    questionsEl.innerHTML = EXAM.map(item=>{
+      const opts = item.choices.map((c,idx)=>`
+        <label class="opt">
+          <input type="radio" name="q${item.id}" value="${idx}">
+          <span>${c}</span>
+        </label>
+      `).join("");
+      return `
+        <div class="card q" data-id="${item.id}" data-ans="${item.ans}">
+          <div class="qTitle">
+            <strong>س${item.id}: ${item.q}</strong>
+            <span class="muted">المهارة: ${item.skill}</span>
+          </div>
+          <div class="opts">${opts}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function updateProgress(){
+    const total    = EXAM.length;
+    const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+    answeredEl.textContent = "✅ مجاب: " + answered + " / " + total;
+    const pct = Math.round((answered / total) * 100);
+    barEl.style.width = pct + "%";
+  }
+
+  function start(){
+    if (started) return;
+    started = true;
+    examArea.classList.remove("locked");
+    buildExam();
+    updateProgress();
+    timerEl.textContent = "⏱️ الوقت: " + fmt(remaining);
+
+    timerId = setInterval(()=>{
+      remaining--;
+      if (remaining < 0) remaining = 0;
+      timerEl.textContent = "⏱️ الوقت: " + fmt(remaining);
+      if (remaining <= 0){
+        clearInterval(timerId);
+        submit(true);
+      }
+    },1000);
+  }
+
+  function submit(auto=false){
+    if (submitted) return;
+    submitted = true;
+    if (timerId) clearInterval(timerId);
+
+    const qs    = Array.from(document.querySelectorAll(".q[data-id]"));
+    let score   = 0;
+    const total = qs.length;
+
+    qs.forEach(q=>{
+      const id     = q.dataset.id;
+      const ans    = q.dataset.ans;
+      const chosen = (document.querySelector('input[name="q'+id+'"]:checked') || {}).value;
+      if (String(chosen) === String(ans)){
+        score++;
+      } else {
+        q.style.outline = "3px solid rgba(220,38,38,.35)";
+      }
+    });
+
+    const percent = Math.round((score / total) * 100);
+    lastScore = percent;
+
+    const level =
+      percent >= 90 ? "ممتاز" :
+      percent >= 75 ? "جيد جدًا" :
+      percent >= 60 ? "جيد"      : "يحتاج دعم";
+
+    resultBox.style.display = "block";
+    resultBox.classList.toggle("danger", percent < 60);
+    resultBox.textContent =
+      (auto ? "⏰ انتهى الوقت تلقائيًا. " : "✅ تم تسليم الاختبار. ") +
+      "النتيجة: " + score + " من " + total + " (" + percent + "٪) — المستوى: " + level;
+
+    // قفل الخيارات بعد التصحيح
+    document.querySelectorAll('input[type="radio"]').forEach(i=>i.disabled = true);
+    submitBtn.disabled = true;
+
+    if (sendBtn && sendBtn.dataset.sent !== "true") {
+      sendBtn.disabled = false;
+    }
+
+    window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+  }
+
+  function reset(){
+    if (timerId) clearInterval(timerId);
+    remaining = DURATION_SEC;
+    started   = false;
+    submitted = false;
+    lastScore = null;
+
+    examArea.classList.add("locked");
+    questionsEl.innerHTML = "";
+    resultBox.style.display = "none";
+    barEl.style.width = "0%";
+    answeredEl.textContent = "✅ مجاب: 0 / " + EXAM.length;
+    timerEl.textContent = "⏱️ الوقت: " + fmt(remaining);
+
+    if (sendBtn) {
+      sendBtn.disabled = true;
+      sendBtn.dataset.sent = "false";
+      sendBtn.textContent = "إرسال النتيجة للمعلم";
+    }
+
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  startBtn.addEventListener("click", start);
+
+  examArea.addEventListener("change", e=>{
+    if (e.target && e.target.matches('input[type="radio"]')){
+      const qCard = e.target.closest(".q");
+      if (!qCard) return;
+      qCard.querySelectorAll(".opt").forEach(opt=>opt.classList.remove("selected"));
+      e.target.closest(".opt").classList.add("selected");
+      updateProgress();
+    }
+  });
+
+  submitBtn.addEventListener("click", ()=>submit(false));
+  resetBtn.addEventListener("click", reset);
+
+  // إعداد أولي للوقت
+  timerEl.textContent = "⏱️ الوقت: " + fmt(remaining);
+
+  /* ---------- ربط Google Sheets عبر Apps Script ---------- */
+
+  const WEB_APP_URL =
+    "https://script.google.com/macros/s/AKfycbyHVg4Ozz5mD24xw6M7BKh_lTMObtfstWSFIfn8vRLZDQRn2pLp64zKhqRNjsG3OEth/exec";
+
+  const examNumber = 12; // رقم هذا الاختبار في الجدول
+
+  function sendScore() {
+    if (lastScore === null) {
+      alert("رجاءً سلّم الاختبار أولًا ليتم حساب الدرجة، ثم أرسل النتيجة.");
+      return;
+    }
+
+    const nameEl  = document.getElementById("studentName");
+    const classEl = document.getElementById("studentClass");
+    let name = nameEl  ? nameEl.textContent.trim()  : "";
+    let cls  = classEl ? classEl.textContent.trim() : "";
+
+    if (!name || name === "—" || !cls || cls === "—") {
+      alert("⚠️ يرجى العودة للمنصة أولًا وتعبئة اسم الطالب والفصل ثم دخول الاختبار من المنصة.");
+      return;
+    }
+
+    if (!sendBtn) return;
+
+    if (sendBtn.dataset.sent === "true") {
+      alert("✅ تم إرسال النتيجة مسبقًا، ولا حاجة للإرسال مرة أخرى.");
+      return;
+    }
+
+    sendBtn.disabled = true;
+    sendBtn.textContent = "جاري إرسال النتيجة...";
+
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("classroom", cls);
+    formData.append("exam", String(examNumber));
+    formData.append("score", String(lastScore));
+
+    fetch(WEB_APP_URL, {
+      method: "POST",
+      body: formData,
+      mode: "no-cors"
+    }).catch(() => {
+      alert("❌ حدث خطأ أثناء إرسال النتيجة، حاول مرة أخرى.");
+      sendBtn.textContent = "إرسال النتيجة للمعلم";
+      sendBtn.disabled = false;
+      return;
+    });
+
+    setTimeout(() => {
+      alert("✅ تم تسجيل نتيجة الاختبار في جدول المتابعة.");
+      sendBtn.textContent = "تم إرسال النتيجة ✅";
+      sendBtn.dataset.sent = "true";
+      sendBtn.disabled = true;
+    }, 500);
+  }
+</script>
+
+</body>
+</html>
